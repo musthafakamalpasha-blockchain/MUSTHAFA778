@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musthafa Kamal Pasha - Portfolio</title>
+    <meta name="description" content="HSST Computer Science Teacher | UGC NET Qualified | 6+ Years Experience">
+    <meta name="author" content="Musthafa Kamal Pasha">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary-50: #eff6ff;
+            --primary-100: #dbeafe;
+            --primary-200: #bfdbfe;
+            --primary-300: #93c5fd;
+            --primary-400: #60a5fa;
+            --primary-500: #3b82f6;
+            --primary-600: #2563eb;
+            --primary-700: #1d4ed8;
+            --primary-800: #1e40af;
+            --primary-900: #1e3a8a;
+            --accent-400: #facc15;
+            --dark-800: #1e293b;
+            --dark-900: #0f172a;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #334155;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.6); }
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) translateX(-50%); }
+            50% { transform: translateY(-10px) translateX(-50%); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .delay-4 { animation-delay: 0.4s; opacity: 0; }
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 20px;
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .navbar.scrolled .logo {
+            color: var(--primary-700);
+        }
+        .logo span {
+            color: var(--accent-400);
+        }
+        .nav-links {
+            display: flex;
+            gap: 5px;
+            list-style: none;
+        }
+        .nav-links a {
+            padding: 10px 18px;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+        .navbar.scrolled .nav-links a {
+            color: var(--slate-700);
+        }
+        .nav-links a:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-600);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .navbar.scrolled .mobile-menu-btn {
+            color: var(--slate-700);
+        }
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .mobile-menu.active {
+            display: block;
+        }
+        .mobile-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--slate-700);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        .mobile-menu a:hover {
+            background: var(--primary-50);
+            color: var(--primary-600);
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--dark-900), var(--primary-900), var(--dark-800));
+        }
+        .hero-bg-effects {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+        }
+        .hero-bg-effects .circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+        }
+        .hero-bg-effects .circle-1 {
+            top: 10%;
+            left: 5%;
+            width: 300px;
+            height: 300px;
+            background: var(--primary-500);
+        }
+        .hero-bg-effects .circle-2 {
+            bottom: 10%;
+            right: 5%;
+            width: 400px;
+            height: 400px;
+            background: #8b5cf6;
+        }
+        .hero-bg-effects .circle-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            background: #06b6d4;
+        }
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        @media (min-width: 1024px) {
+            .hero-content {
+                flex-direction: row;
+                gap: 80px;
+                text-align: left;
+            }
+        }
+        .profile-image-wrapper {
+            position: relative;
+        }
+        .profile-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .profile-ring {
+            position: absolute;
+            inset: -16px;
+            border: 2px dashed rgba(96, 165, 250, 0.3);
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+        }
+        .hero-text {
+            max-width: 600px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 25px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-300);
+            margin-bottom: 16px;
+        }
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        @media (min-width: 768px) {
+            .hero-title { font-size: 3.5rem; }
+        }
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--slate-300);
+            margin-bottom: 24px;
+        }
+        .hero-subtitle span {
+            color: var(--primary-400);
+            font-weight: 600;
+        }
+        .hero-contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 28px;
+            font-size: 0.9rem;
+            color: var(--slate-400);
+        }
+        @media (min-width: 1024px) {
+            .hero-contact-info { justify-content: flex-start; }
+        }
+        .hero-contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hero-contact-info svg {
+            color: var(--primary-400);
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: center;
+        }
+        @media (min-width: 1024px) {
+            .hero-buttons { justify-content: flex-start; }
+        }
+        .btn {
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.5);
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.5);
+            animation: bounce 2s infinite;
+            text-decoration: none;
+        }
+        /* Section Styles */
+        .section {
+            padding: 80px 20px;
+        }
+        @media (min-width: 768px) {
+            .section { padding: 100px 20px; }
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-label {
+            color: var(--primary-500);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-900);
+            margin-top: 10px;
+        }
+        @media (min-width: 768px) {
+            .section-title { font-size: 2.5rem; }
+        }
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-500), #8b5cf6);
+            border-radius: 2px;
+            margin: 16px auto 0;
+        }
+        .bg-gray {
+            background: linear-gradient(180deg, var(--slate-50), #fff);
+        }
+        /* About Section */
+        .about-grid {
+            display: grid;
+            gap: 40px;
+        }
+        @media (min-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+            }
+        }
+        .about-card {
+            background: linear-gradient(135deg, var(--primary-50), #eff6ff);
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid var(--primary-100);
+        }
+        .about-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .about-card-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary-500);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        .about-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark-900);
+        }
+        .about-card p {
+            color: var(--slate-600);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        .about-card strong {
+            color: var(--primary-600);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--slate-100);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        .stat-number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--slate-500);
+            margin-top: 4px;
+        }
+        .address-card {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-100);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .address-card-label {
+            font-size: 0.85rem;
+            color: var(--slate-500);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .address-card p {
+            color: var(--slate-700);
+        }
+        .personal-details {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .personal-details h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark-900);
+            margin-bottom: 8px;
+        }
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: #fff;
+            border: 1px solid var(--slate-100);
+            border-radius: 14px;
+            transition: all 0.3s;
+        }
+        .detail-item:hover {
+            border-color: var(--primary-200);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        .detail-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--primary-50);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-500);
+            flex-shrink: 0;
+        }
+        .detail-label {
+            font-size: 0.75rem;
+            color: var(--slate-400);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .detail-value {
+            color: var(--slate-700);
+            font-weight: 500;
+        }
+        /* Education Section */
+        .timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary-500), #8b5cf6, var(--primary-300));
+        }
+        @media (min-width: 768px) {
+            .timeline::before { left: 32px; }
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 64px;
+            margin-bottom: 32px;
+        }
+        @media (min-width: 768px) {
+            .timeline-item { padding-left: 80px; }
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 12px;
+            top: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 2px solid var(--primary-400);
+        }
+        @media (min-width: 768px) {
+            .timeline-dot { left: 20px; }
+        }
+        .timeline-dot.highlight {
+            background: linear-gradient(135deg, var(--primary-500), #8b5cf6);
+            border-color: var(--primary-300);
+        }
+        .timeline-dot svg {
+            width: 12px;
+            height: 12px;
+        }
+        .timeline-card {
+            background: #fff;
+            border: 1px solid var(--slate-100);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+        .timeline-card:hover {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary-200);
+        }
+        .timeline-card.highlight {
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+            border-color: var(--primary-400);
+            color: #fff;
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.25);
+        }
+        .timeline-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .timeline-degree {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-900);
+        }
+        .timeline-card.highlight .timeline-degree {
+            color: #fff;
+        }
+        .timeline-score {
+            padding: 4px 12px;
+            background: var(--primary-50);
+            color: var(--primary-600);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .timeline-card.highlight .timeline-score {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        .timeline-year {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary-500);
+            margin-bottom: 4px;
+        }
+        .timeline-card.highlight .timeline-year {
+            color: var(--primary-200);
+        }
+        .timeline-institution {
+            font-size: 0.9rem;
+            color: var(--slate-500);
+        }
+        .timeline-card.highlight .timeline-institution {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--slate-400);
+            margin-top: 8px;
+        }
+        .timeline-card.highlight .timeline-desc {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        /* Experience Section */
+        .experience-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .experience-card {
+            background: #fff;
+            border: 1px solid var(--slate-100);
+            border-radius: 20px;
+            padding: 28px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .experience-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border-color: var(--primary-200);
+        }
+        .current-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #059669;
+        }
+        .current-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .experience-content {
+            display: flex;
+            gap: 20px;
+        }
+        .experience-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
+        }
+        .experience-details {
+            flex: 1;
+        }
+        .experience-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark-900);
+            margin-bottom: 4px;
+            padding-right: 100px;
+        }
+        .experience-company {
+            color: var(--primary-500);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .experience-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .experience-period {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            color: var(--slate-500);
+        }
+        .experience-type {
+            padding: 4px 12px;
+            background: var(--primary-50);
+            color: var(--primary-600);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--primary-100);
+        }
+        .experience-desc {
+            color: var(--slate-500);
+            line-height: 1.6;
+        }
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            gap: 28px;
+        }
+        @media (min-width: 768px) {
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        .skill-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid var(--slate-200);
+            transition: all 0.3s;
+        }
+        .skill-card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+        .skill-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .skill-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .skill-card-icon.blue { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+        .skill-card-icon.purple { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+        .skill-card-icon.green { background: linear-gradient(135deg, #10b981, #14b8a6); }
+        .skill-card-icon.orange { background: linear-gradient(135deg, #f97316, #ef4444); }
+        .skill-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark-900);
+        }
+        .skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .skill-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--slate-700);
+        }
+        .skill-percent {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--slate-400);
+        }
+        .skill-bar {
+            height: 8px;
+            background: var(--slate-100);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        .skill-progress.blue { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+        .skill-progress.purple { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+        .skill-progress.green { background: linear-gradient(90deg, #10b981, #14b8a6); }
+        .skill-progress.orange { background: linear-gradient(90deg, #f97316, #ef4444); }
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            gap: 40px;
+        }
+        @media (min-width: 1024px) {
+            .contact-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-900);
+            margin-bottom: 16px;
+        }
+        .contact-info > p {
+            color: var(--slate-500);
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+        .contact-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .contact-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-100);
+            border-radius: 16px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .contact-card:hover {
+            border-color: var(--primary-200);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        .contact-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .contact-card-icon.green { background: linear-gradient(135deg, #10b981, #059669); }
+        .contact-card-icon.blue { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+        .contact-card-icon.purple { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+        .contact-card-label {
+            font-size: 0.85rem;
+            color: var(--slate-400);
+            font-weight: 500;
+        }
+        .contact-card-value {
+            color: var(--slate-700);
+            font-weight: 500;
+            margin-top: 4px;
+            word-break: break-all;
+        }
+        .contact-form-wrapper {
+            background: linear-gradient(135deg, var(--primary-50), #eff6ff);
+            border: 1px solid var(--primary-100);
+            border-radius: 24px;
+            padding: 32px;
+        }
+        .contact-form-wrapper h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark-900);
+            margin-bottom: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--slate-700);
+            margin-bottom: 8px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: #fff;
+            color: var(--slate-700);
+            transition: all 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-400);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .form-group textarea {
+            resize: none;
+            min-height: 120px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover {
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+        }
+        .success-message {
+            padding: 16px;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 12px;
+            color: #059669;
+            font-weight: 500;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        /* Footer */
+        .footer {
+            background: var(--dark-900);
+            color: #fff;
+            padding: 60px 20px 30px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .footer-main {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+        .footer-brand p {
+            color: var(--slate-400);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            max-width: 400px;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            justify-content: center;
+        }
+        .footer-links a {
+            color: var(--slate-400);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding-top: 24px;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+        .footer-bottom p {
+            color: var(--slate-500);
+            font-size: 0.85rem;
+        }
+        .footer-bottom .heart {
+            color: #ef4444;
+        }
+        /* SVG Icons */
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .icon-sm {
+            width: 16px;
+            height: 16px;
+        }
+        .icon-lg {
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="#home" class="logo">MKP<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-effects">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+        </div>
+        <div class="hero-grid"></div>
+        
+        <div class="hero-content">
+            <div class="profile-image-wrapper animate-fade-in-up">
+                <div class="profile-image">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" alt="Musthafa Kamal Pasha">
+                </div>
+                <div class="profile-ring"></div>
+            </div>
+            
+            <div class="hero-text">
+                <div class="animate-fade-in-up delay-1">
+                    <span class="badge">UGC NET Qualified</span>
+                    <h1 class="hero-title">
+                        Musthafa Kamal<br>
+                        <span class="gradient-text">Pasha. A</span>
+                    </h1>
+                </div>
+                
+                <p class="hero-subtitle animate-fade-in-up delay-2">
+                    HSST Computer Science & Computer Application Teacher with 
+                    <span>6+ years</span> of experience in delivering outstanding education.
+                </p>
+                
+                <div class="hero-contact-info animate-fade-in-up delay-3">
+                    <span>
+                        <svg class="icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Palakkad, Kerala
+                    </span>
+                    <span>
+                        <svg class="icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        +91-9544885401
+                    </span>
+                    <span>
+                        <svg class="icon-sm" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        musthafakamalpasha786@gmail.com
+                    </span>
+                </div>
+                
+                <div class="hero-buttons animate-fade-in-up delay-4">
+                    <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                    <a href="#experience" class="btn btn-outline">View Experience</a>
+                </div>
+            </div>
+        </div>
+        
+        <a href="#about" class="scroll-indicator">
+            <svg class="icon-lg" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </a>
+    </section>
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">About Me</span>
+                <h2 class="section-title">Professional Profile</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="about-grid">
+                <div>
+                    <div class="about-card">
+                        <div class="about-card-header">
+                            <div class="about-card-icon">
+                                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+                            </div>
+                            <h3 class="about-card-title">Who I Am</h3>
+                        </div>
+                        <p>
+                            Dedicated and <strong>UGC NET Qualified</strong> Computer Science and Computer Application Teacher with more than <strong>six years of experience</strong> in delivering outstanding education. Passionate about instilling a deep understanding of technology and coding in students.
+                        </p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">6+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">MCA</div>
+                            <div class="stat-label">Qualification</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">NET</div>
+                            <div class="stat-label">UGC Qualified</div>
+                        </div>
+                    </div>
+                    
+                    <div class="address-card">
+                        <p class="address-card-label">📍 Address</p>
+                        <p>Andippattuthodiyil House, Ambalavattom PO, Panamannna, Palakkad - 679501, Kerala</p>
+                    </div>
+                </div>
+                
+                <div class="personal-details">
+                    <h3>Personal Details</h3>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <div>
+                            <p class="detail-label">Date of Birth</p>
+                            <p class="detail-value">24 June 1992</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <div>
+                            <p class="detail-label">Father's Name</p>
+                            <p class="detail-value">Enudheen. A</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <div>
+                            <p class="detail-label">Mother's Name</p>
+                            <p class="detail-value">Aleema. A</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <div>
+                            <p class="detail-label">Marital Status</p>
+                            <p class="detail-value">Married</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <div>
+                            <p class="detail-label">Languages</p>
+                            <p class="detail-value">English, Malayalam, Hindi</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </div>
+                        <div>
+                            <p class="detail-label">Hobbies</p>
+                            <p class="detail-value">Reading, Social Media, Playing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Education Section -->
+    <section class="section bg-gray" id="education">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Education</span>
+                <h2 class="section-title">Academic Performance</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot highlight">
+                        <svg class="icon-sm" style="color: #fff;" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <div class="timeline-card highlight">
+                        <div class="timeline-header">
+                            <h3 class="timeline-degree">UGC NET</h3>
+                            <span class="timeline-score">Qualified</span>
+                        </div>
+                        <p class="timeline-year">June 2019</p>
+                        <p class="timeline-institution">National Eligibility Test</p>
+                        <p class="timeline-desc">Qualified UGC NET in Computer Science & Applications</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <svg class="icon-sm" style="color: var(--primary-500);" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <h3 class="timeline-degree">MCA</h3>
+                            <span class="timeline-score">71%</span>
+                        </div>
+                        <p class="timeline-year">2013 - 2016</p>
+                        <p class="timeline-institution">CCSIT, Marutharoad, Palakkad</p>
+                        <p class="timeline-desc">Master of Computer Applications from University of Calicut</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <svg class="icon-sm" style="color: var(--primary-500);" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <h3 class="timeline-degree">BCA</h3>
+                            <span class="timeline-score">78%</span>
+                        </div>
+                        <p class="timeline-year">2010 - 2013</p>
+                        <p class="timeline-institution">CCST College, Cherpalchery, Palakkad</p>
+                        <p class="timeline-desc">Bachelor of Computer Applications from University of Calicut</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <svg class="icon-sm" style="color: var(--primary-500);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <h3 class="timeline-degree">Plus Two</h3>
+                            <span class="timeline-score">73%</span>
+                        </div>
+                        <p class="timeline-year">2008 - 2010</p>
+                        <p class="timeline-institution">Higher Secondary Board of Kerala</p>
+                        <p class="timeline-desc">Higher Secondary Education</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot">
+                        <svg class="icon-sm" style="color: var(--primary-500);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <h3 class="timeline-degree">S.S.L.C.</h3>
+                            <span class="timeline-score">87%</span>
+                        </div>
+                        <p class="timeline-year">2008</p>
+                        <p class="timeline-institution">State Board of Kerala</p>
+                        <p class="timeline-desc">Secondary School Leaving Certificate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Career</span>
+                <h2 class="section-title">Work Experience</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <span class="current-badge">Current</span>
+                    <div class="experience-content">
+                        <div class="experience-icon">
+                            <svg class="icon-lg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <div class="experience-details">
+                            <h3 class="experience-title">HSST Computer Science</h3>
+                            <p class="experience-company">Kalladi HSS, Kumaramputhur, Mannarkkad</p>
+                            <div class="experience-meta">
+                                <span class="experience-period">
+                                    <svg class="icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                    August 2018 - Present
+                                </span>
+                                <span class="experience-type">Daily Wages</span>
+                            </div>
+                            <p class="experience-desc">Working as Higher Secondary School Teacher in Computer Science, delivering comprehensive CS education to higher secondary students.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <span class="current-badge">Current</span>
+                    <div class="experience-content">
+                        <div class="experience-icon">
+                            <svg class="icon-lg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <div class="experience-details">
+                            <h3 class="experience-title">Part Time Computer Science Teacher</h3>
+                            <p class="experience-company">Ignite Institute Of Science, Ottappalam</p>
+                            <div class="experience-meta">
+                                <span class="experience-period">
+                                    <svg class="icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                    December 2021 - Present
+                                </span>
+                                <span class="experience-type">Part Time</span>
+                            </div>
+                            <p class="experience-desc">Teaching Computer Science to students, providing additional coaching and guidance in programming and computer fundamentals.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="experience-content">
+                        <div class="experience-icon">
+                            <svg class="icon-lg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <div class="experience-details">
+                            <h3 class="experience-title">Part Time Computer Science Teacher</h3>
+                            <p class="experience-company">Aims Group Of Institutions</p>
+                            <div class="experience-meta">
+                                <span class="experience-period">
+                                    <svg class="icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                    May 2018 - March 2023
+                                </span>
+                                <span class="experience-type">Part Time</span>
+                            </div>
+                            <p class="experience-desc">Served as a Part Time Computer Science Teacher, helping students understand core concepts of computer science and programming.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <div class="experience-content">
+                        <div class="experience-icon">
+                            <svg class="icon-lg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <div class="experience-details">
+                            <h3 class="experience-title">HSST Computer Science</h3>
+                            <p class="experience-company">GHSS Kadambur</p>
+                            <div class="experience-meta">
+                                <span class="experience-period">
+                                    <svg class="icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                    June 2017 - July 2018
+                                </span>
+                                <span class="experience-type">Daily Wages</span>
+                            </div>
+                            <p class="experience-desc">Worked as HSST Computer Science teacher on daily wages, teaching higher secondary students various computer science topics.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="experience-card">
+                    <span class="current-badge">Current</span>
+                    <div class="experience-content">
+                        <div class="experience-icon">
+                            <svg class="icon-lg" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <div class="experience-details">
+                            <h3 class="experience-title">Part Time CS / CA Teacher</h3>
+                            <p class="experience-company">Aspirant Learning Academy, Ottappalam</p>
+                            <div class="experience-meta">
+                                <span class="experience-period">
+                                    <svg class="icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                    December 2016 - Present
+                                </span>
+                                <span class="experience-type">Part Time</span>
+                            </div>
+                            <p class="experience-desc">Teaching Computer Science and Computer Application subjects as a part-time teacher.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Skills Section -->
+    <section class="section bg-gray" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Expertise</span>
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon blue">
+                            <svg class="icon-lg" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3 class="skill-card-title">Programming Languages</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">C++</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress blue" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">HTML</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress blue" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">JavaScript</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress blue" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">PHP</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress blue" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon purple">
+                            <svg class="icon-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                        </div>
+                        <h3 class="skill-card-title">Database Management</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">MS SQL Server</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress purple" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">MySQL</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress purple" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon green">
+                            <svg class="icon-lg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <h3 class="skill-card-title">Operating Systems</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Windows XP/7/8.1/10</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress green" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Ubuntu</span>
+                                <span class="skill-percent">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress green" style="width: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-card-header">
+                        <div class="skill-card-icon orange">
+                            <svg class="icon-lg" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                        </div>
+                        <h3 class="skill-card-title">Hardware & Networking</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">CCNA</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress orange" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span class="skill-name">Windows Administration</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress orange" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Get In Touch</span>
+                <h2 class="section-title">Contact Me</h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Let's work together!</h3>
+                    <p>I'm always open to discussing new opportunities, educational collaborations, or anything related to Computer Science education. Feel free to reach out!</p>
+                    
+                    <div class="contact-cards">
+                        <a href="tel:+919544885401" class="contact-card">
+                            <div class="contact-card-icon green">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <p class="contact-card-label">Phone</p>
+                                <p class="contact-card-value">+91-9544885401</p>
+                            </div>
+                        </a>
+                        
+                        <a href="mailto:musthafakamalpasha786@gmail.com" class="contact-card">
+                            <div class="contact-card-icon blue">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div>
+                                <p class="contact-card-label">Email</p>
+                                <p class="contact-card-value">musthafakamalpasha786@gmail.com</p>
+                            </div>
+                        </a>
+                        
+                        <div class="contact-card">
+                            <div class="contact-card-icon purple">
+                                <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <p class="contact-card-label">Address</p>
+                                <p class="contact-card-value">Andippattuthodiyil House, Ambalavattom PO, Panamannna, Palakkad - 679501, Kerala</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-wrapper">
+                    <h3>Send a Message</h3>
+                    <div id="successMessage" class="success-message" style="display: none;">
+                        ✅ Thank you! Your message has been sent successfully.
+                    </div>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <svg class="icon-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">MKP<span>.</span></a>
+                    <p>HSST Computer Science Teacher | UGC NET Qualified | Passionate Educator</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#education">Education</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Musthafa Kamal Pasha. All rights reserved.</p>
+                <p>Made with <span class="heart">❤</span> in Kerala</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            mobileMenuBtn.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
+        });
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            });
+        });
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            successMessage.style.display = 'block';
+            contactForm.reset();
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        });
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
